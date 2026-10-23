@@ -1,6 +1,6 @@
 {
   "name": "@tencent/cls-sdk-modules",
-  "version": "1.2.1",
+  "version": "1.2.1-react19",
   "module": "./dist/bundle.esm.js",
   "types": "./types/index.d.ts",
   "files": [
@@ -14,7 +14,7 @@
     "build": "npm run build:rollup && npm run build:types",
     "build:rollup": "rollup -c ./rollup.config.js -m && tsc",
     "build:types": "tsc --noEmit false --declaration --emitDeclarationOnly --outDir ./types",
-    "publishVersion": "npm run build && npm version patch && npm --registry \"https://mirrors.tencent.com/npm/\" publish"
+    "publishVersion": "npm run build && npm version patch && npm --registry \"https://mirrors.tencent.com/npm/\" publish --tag=react19"
   },
   "dependencies": {
     "clipboard": "^2.0.10",
@@ -22,9 +22,9 @@
     "jquery": "^3.7.1",
     "lodash-es": "^4.17.21",
     "moment": "^2.29.4",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-use": "^17.3.2"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-use": "^17.6.1"
   },
   "peerDependencies": {
     "moment": "^2.24.0"
@@ -39,8 +39,8 @@
     "@types/history": "^4.7.11",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^17.0.23",
-    "@types/react": "^17.0.43",
-    "@types/react-dom": "^17.0.14",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^5.16.0",
     "@typescript-eslint/parser": "^5.16.0",
     "acorn-jsx": "^5.3.2",

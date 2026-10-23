@@ -6,11 +6,11 @@ export declare const SdkAgentObserveRoutes: React.ForwardRefExoticComponent<ISdk
 /** 非React技术栈方案 */
 export declare function renderSdkAgentObserveRoutes(props: Omit<ISdkAgentObservePageProps, 'controlRef'>, container: Element | DocumentFragment): {
     controlRef: React.RefObject<ISdkAgentObservePageControl>;
-    destroy: () => boolean;
+    destroy: () => void;
 };
 export declare const SdkAgentObserveDetailPage: React.ForwardRefExoticComponent<ISdkAgentObservePageProps & React.RefAttributes<unknown>>;
 /** 非React技术栈方案 */
 export declare function renderSdkAgentObserveDetailPage(props: Omit<ISdkAgentObservePageProps, 'controlRef'>, container: Element | DocumentFragment): {
     controlRef: React.RefObject<ISdkAgentObservePageControl>;
-    destroy: () => boolean;
+    destroy: () => void;
 };

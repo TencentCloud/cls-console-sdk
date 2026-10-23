@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 
 import { ISdkApi, ISdkAgentObservePageControl, ISdkAgentObservePageProps } from '@tencent/tea-sdk-cls-types';
 
@@ -34,15 +34,17 @@ export function renderSdkAgentObserveRoutes(
    *  若使用useRef，则外部必须要为函数组件，导致sdk调用对外部产生依赖。使用const常量可以规避
    */
   const controlRef: React.Ref<ISdkAgentObservePageControl> = { current: null };
+  let root: Root = null;
   try {
+    root = createRoot(container as HTMLElement);
     const sdkAgentObserveRoutes = <SdkAgentObserveRoutes controlRef={controlRef} {...props} />;
-    ReactDOM.render(sdkAgentObserveRoutes, container);
+    root.render(sdkAgentObserveRoutes);
   } catch (e) {
     console.error(e);
   }
   return {
     controlRef,
-    destroy: () => ReactDOM.unmountComponentAtNode(container),
+    destroy: () => root?.unmount(),
   };
 }
 
@@ -72,14 +74,16 @@ export function renderSdkAgentObserveDetailPage(
    *  若使用useRef，则外部必须要为函数组件，导致sdk调用对外部产生依赖。使用const常量可以规避
    */
   const controlRef: React.Ref<ISdkAgentObservePageControl> = { current: null };
+  let root: Root = null;
   try {
+    root = createRoot(container as HTMLElement);
     const sdkAgentObserveDetailPage = <SdkAgentObserveDetailPage controlRef={controlRef} {...props} />;
-    ReactDOM.render(sdkAgentObserveDetailPage, container);
+    root.render(sdkAgentObserveDetailPage);
   } catch (e) {
     console.error(e);
   }
   return {
     controlRef,
-    destroy: () => ReactDOM.unmountComponentAtNode(container),
+    destroy: () => root?.unmount(),
   };
 }
