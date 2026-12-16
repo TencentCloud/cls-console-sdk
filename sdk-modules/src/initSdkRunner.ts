@@ -344,6 +344,7 @@ async function getConsoleConfigVersion(capi: SDKRunnerSetupOptions['capi']): Pro
         Site: item.Site ? Number(item.Site) : undefined,
         Lang: item.Lang ? Number(item.Lang) : undefined,
       })),
+      Scope: 'IncludeGrayscale',
     },
   });
   return Results;
